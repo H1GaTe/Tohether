@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together — Смотри вместе</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">together<span>.</span></div>
+        <div class="header-text">Кино объединяет расстояния</div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="badge">WATCH TOGETHER</div>
+
+            <h1>Кино лучше,<br>когда <span>вместе.</span></h1>
+
+            <p>
+                Создайте комнату, пригласите близкого человека
+                и смотрите любимые видео синхронно,
+                где бы вы ни находились.
+            </p>
+
+            <div class="actions">
+                <button id="createRoom" class="btn primary">
+                    Создать комнату
+                </button>
+
+                <button id="joinRoom" class="btn secondary">
+                    Присоединиться
+                </button>
+            </div>
+
+            <div id="joinForm" class="join-form hidden">
+                <input
+                    type="text"
+                    id="roomInput"
+                    placeholder="Введите код комнаты"
+                >
+                <button id="connectRoom" class="btn primary">
+                    Войти
+                </button>
+            </div>
+
+            <div id="message" class="message"></div>
+        </section>
+
+        <section class="features">
+
+            <div class="feature-card">
+                <div class="feature-icon">▶</div>
+                <h3>Синхронный просмотр</h3>
+                <p>Видео запускается одновременно на двух устройствах.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">↗</div>
+                <h3>Одно приглашение</h3>
+                <p>Отправьте ссылку и подключите близкого человека.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">∞</div>
+                <h3>Без расстояний</h3>
+                <p>Смотрите вместе, даже находясь в разных городах.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Together © 2026 — Кино объединяет.
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

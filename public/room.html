@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Together — Просмотр</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">together<span>.</span></div>
+
+    <div class="header-text">
+        Совместный просмотр
+    </div>
+
+</header>
+
+<main class="watch-container">
+
+    <div class="room-header">
+
+        <div>
+            <h2>Комната просмотра</h2>
+            <p>Смотрите любимое видео вместе</p>
+        </div>
+
+        <div class="room-info">
+
+            <span id="roomCode">Комната</span>
+
+            <button id="copyButton" class="btn secondary">
+                Пригласить
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="video-container">
+
+        <video id="videoPlayer" controls></video>
+
+        <div id="videoPlaceholder" class="video-placeholder">
+
+            <div class="play-icon">▶</div>
+
+            <h2>Ваш совместный кинотеатр</h2>
+
+            <p>Добавьте ссылку на видео, чтобы начать просмотр</p>
+
+        </div>
+
+    </div>
+
+    <div class="video-input">
+
+        <input
+            type="url"
+            id="videoUrl"
+            placeholder="Вставьте прямую ссылку на MP4..."
+        >
+
+        <button id="loadVideo" class="btn primary">
+            Загрузить видео
+        </button>
+
+    </div>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h3>Общий чат</h3>
+            <span>Общайтесь во время просмотра</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+
+            <div class="chat-empty">
+            Здесь пока нет сообщений
+         </div>
+
+        </div>
+
+        <div class="chat-input">
+
+                <input
+                type="text"
+                id="chatInput"
+                placeholder="Напишите сообщение..."
+                maxlength="500"
+        >
+
+            <button id="sendMessage" class="btn primary">
+            Отправить
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="bottom-panel">
+
+        <div class="participants">
+
+            <span class="online-dot"></span>
+
+            <span id="participantsCount">0 участников</span>
+
+        </div>
+
+        <div id="roomStatus">
+            Ожидаем видео...
+        </div>
+
+    </div>
+
+    <!-- Участники комнаты -->
+    <div class="members-container">
+
+        <h3>Участники комнаты</h3>
+
+        <div id="membersList" class="members-list">
+
+            <p class="members-empty">Загрузка участников...</p>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="room.js"></script>
+
+</body>
+</html>
