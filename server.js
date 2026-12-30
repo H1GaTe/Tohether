@@ -9,6 +9,49 @@ const io = new Server(server);
 
 app.use(express.static(path.join(__dirname, "public")));
 
+// Поиск фильмов через TMDB
+app.get("/api/movies/search", async (req, res) => {
+
+    try {
+
+        const query = String(req.query.query || "").trim();
+
+        if (!query) {
+            return res.status(400).json({
+                error: "Введите название фильма"
+            });
+        }
+
+        const response = await fetch(
+            `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(query)}&language=ru-RU`,
+            {
+                headers: {
+                    Authorization: `Bearer ${process.env.TMDB_TOKEN}`,
+                    accept: "application/json"
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(`TMDB error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        res.json(data.results);
+
+    } catch (error) {
+
+        console.error("Ошибка поиска фильмов:", error);
+
+        res.status(500).json({
+            error: "Не удалось выполнить поиск фильмов"
+        });
+
+    }
+
+});
+
 const rooms = {};
 
 io.on("connection", (socket) => {
